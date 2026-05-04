@@ -28,6 +28,9 @@ function AuthContextProvider({ children }) {
     }
     const logout = async () => {
         setLoading(true)
+        if (typeof pendo !== 'undefined') {
+            pendo.track("user_logged_out");
+        }
         setCurrentUser(null);
         await signOut(auth);
         setLoading(false);

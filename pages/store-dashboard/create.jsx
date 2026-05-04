@@ -45,6 +45,15 @@ function Create() {
   const handleCreateStore = (e) => {
     e.preventDefault();
     console.log(values);
+    if (typeof pendo !== 'undefined') {
+      pendo.track("store_created", {
+        storeName: values.storeName || "unknown",
+        city: values.city || "unknown",
+        tagsCount: values.tags ? values.tags.split(",").length : 0,
+        descriptionLength: values.description ? values.description.length : 0,
+        storeImagesCount: Array.isArray(values.storeImages) ? values.storeImages.length : 0
+      });
+    }
   }
   return (
     <CustomWidthHeightCenterContainer height={`calc(100vh - 60px)`} style={{ padding: 10 }}>

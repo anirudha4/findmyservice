@@ -176,6 +176,11 @@ function BecomeSeller() {
     try {
       setLoading(true);
       await deleteSellerRequest(`/seller-requests?uid=${sellerRequest.id}`)
+      if (typeof pendo !== 'undefined') {
+        pendo.track("seller_request_deleted", {
+          requestId: sellerRequest.id || "unknown"
+        });
+      }
       mutate(`/seller-requests?uid=${user.uid}`)
     } catch (err) {
 
@@ -201,6 +206,15 @@ function BecomeSeller() {
           const formValues = { ...personalValues, ...professionalValues, uid: user.uid };
           const formData = createFormData(formValues);
           await createSellerRequest('/seller-requests', formData, { 'Content-Type': 'multipart/form-data' });
+          if (typeof pendo !== 'undefined') {
+            pendo.track("seller_request_submitted", {
+              city: personalValues.city || "unknown",
+              state: personalValues.state || "unknown",
+              hasGstin: Boolean(professionalValues.gstin),
+              documentPhotoUploaded: Boolean(professionalValues.documentPhoto),
+              storePhotoUploaded: Boolean(professionalValues.storePhoto)
+            });
+          }
           mutate(`/seller-requests?uid=${user.uid}`)
           personalReset();
           professionalReset();

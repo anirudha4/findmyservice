@@ -64,8 +64,20 @@ function Auth() {
             e.preventDefault();
             if (active.value === 'login') {
                 await manualLogin(values.email, values.password);
+                if (typeof pendo !== 'undefined') {
+                    pendo.track("user_logged_in", {
+                        authMethod: "email",
+                        email_domain: values.email.split("@")[1] || "unknown"
+                    });
+                }
             } else {
                 await manualSignup(values.email, values.password);
+                if (typeof pendo !== 'undefined') {
+                    pendo.track("user_signed_up", {
+                        authMethod: "email",
+                        email_domain: values.email.split("@")[1] || "unknown"
+                    });
+                }
             }
             setLoading(false);
         } catch (err) {
