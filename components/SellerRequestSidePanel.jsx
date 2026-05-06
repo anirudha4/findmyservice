@@ -95,6 +95,14 @@ const ApproveForm = ({ request, onClose }) => {
             setLoading(true)
             e.preventDefault();
             await approveSeller(`/seller-requests/${request.id}`, { ...values, status: values.approved.value });
+            if (typeof pendo !== 'undefined') {
+                pendo.track("seller_request_reviewed", {
+                    requestId: request.id || "unknown",
+                    decision: values.approved.value ? "approved" : "declined",
+                    hasMessage: Boolean(values.message),
+                    hasSubject: Boolean(values.subject)
+                });
+            }
         } catch(err) {
             console.log(err);
         } finally {
