@@ -55,6 +55,26 @@ function AuthContextProvider({ children }) {
             setCurrentUser(data);
         }
     }, [data])
+    useEffect(() => {
+        if (currentUser && typeof window !== 'undefined' && window.pendo) {
+            window.pendo.identify({
+                visitor: {
+                    id: currentUser.uid || '',
+                    email: currentUser.email || '',
+                    full_name: [currentUser.firstName, currentUser.lastName].filter(Boolean).join(' ') || '',
+                    is_seller: currentUser.isSeller || false,
+                    is_admin: currentUser.isAdmin || false,
+                    first_name: currentUser.firstName || '',
+                    last_name: currentUser.lastName || '',
+                    phone: currentUser.phone || '',
+                    city: currentUser.city || '',
+                    state: currentUser.state || '',
+                    zip: currentUser.zip || '',
+                    photo_url: currentUser.photoURL || ''
+                }
+            });
+        }
+    }, [currentUser])
     if (loading || userLoading) {
         return <CustomWidthHeightCenterContainer>
             <Oval
